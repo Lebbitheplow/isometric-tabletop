@@ -25,7 +25,7 @@ Only `addon/` is installed. Godot/editable artwork, developer tools and tests re
 - Q/E or arrow buttons rotate; wheel zooms; middle/right drag pans; 0 fits the map.
 - ODM controls select the active character and submit authoritative actions. Device options choose starting orientation and name visibility. Button rotations remain local to the iframe.
 - Existing global ODM audio mute/volume controls the swish. Reduced motion uses instant turns.
-- Verified environment: Windows server, Node supported by ODM, headed Chrome with WebGL 2. The initial manifest declares Windows only. Linux/macOS are structurally portable but not executed here; desktop client and mobile are not verified. No native addon executable is required.
+- Verified environments: Windows server (0.1.0) and Linux server (0.1.1) with headed Chrome and WebGL 2; the Linux desktop client; a phone-sized browser with touch. No native addon executable is required, so since 0.1.1 the manifest declares no platform limit and the addon installs on Linux, macOS and Windows servers. macOS has not been run by hand. The Android app does not offer addon board views yet; its players see Board.
 
 ## Known limitations
 
