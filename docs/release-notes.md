@@ -1,39 +1,28 @@
-# Isometric Tabletop v0.1.0
+# Isometric Tabletop 0.1.1
 
-An optional Godot-powered board view for Open Dungeon Master. ODM remains authoritative for authentication, D&D rules, movement, permissions and multiplayer state.
+Thanks to Kaleb Lutterman ([@Lebbitheplow](https://github.com/Lebbitheplow)) for [PR #1](https://github.com/laurentsparks-art/isometric-tabletop/pull/1), which removes the Windows-only installation restriction. The approved Godot renderer, artwork, permissions and minimum host version are unchanged.
 
-- 27 approved pixel-art environments, miniature-style standees and upright names.
-- Four-way animated rotation, north arrow, pan/zoom, reduced motion and global-audio-aware swish.
-- Player-safe fog, token selection, movement interaction and multiplayer synchronization.
-- Shared persistent drawings and map markings.
-- Switch between Isometric and ODM's original Board without changing campaign state.
+## Installation
 
-## Install
+Requires Open Game Master (formerly Open Dungeon Master) 0.28.1 or newer with addons enabled and a WebGL 2 browser.
 
-Requires **official ODM v0.28.1 or newer**. The verified first-release scope is a **Windows host with Chrome/WebGL 2**.
+In **Admin > Addons**, enable file installation, upload `isometric-tabletop-0.1.1.zip` and enable **Isometric Tabletop**. Open a campaign map and choose **View > Isometric**. If the catalogue offers 0.1.0, use the ZIP to get 0.1.1. The original [catalogue entry](https://github.com/Lebbitheplow/open-dungeon-master/pull/405) covers Windows only.
 
-In **Admin → Addons**, enable file/link installation and install the pinned addon folder:
+## Compatibility
 
-https://github.com/laurentsparks-art/isometric-tabletop/tree/f84cb14ff27cee0e95a42dcb3a18822daf21d249/addon
-
-Alternatively, upload the attached `isometric-tabletop-0.1.0.zip`. Enable **Isometric Tabletop**, open a campaign map, then choose **View → Isometric**. No Godot installation, npm setup, separate service, permission grant or startup download is required. The [official catalogue submission, ODM #405](https://github.com/Lebbitheplow/open-dungeon-master/pull/405), is pending review; catalogue inclusion is not claimed.
+- **Windows** was verified locally on ODM 0.28.1 with Chrome, including ZIP installation, all 27 skins at four rotations, multiplayer gameplay and uninstall.
+- **Linux** was verified by the contributor on Fedora 43 with OGM 0.47.0 and Chromium. The contributor also tested rotation in the Linux desktop client and a phone-sized touch browser.
+- **macOS** compatibility is expected but untested. The server uses plain Node.js and requires no native addon executable.
+- **Android** players use Board. The Android app does not offer addon board views.
 
 ## Known limitations
 
-- Use **Board** for measuring, advanced targeting and private map pictures. Complete advanced spell/combat-animation parity is not claimed.
-- Desktop client, Linux, macOS and mobile have not been validated; the manifest deliberately declares Windows only.
-- A historical intermittent rotation/initialization timeout has not been conclusively resolved. A new 32-turn stress run passed; switch to Board or reload if a view stalls.
+Use Board for measurement, advanced targeting and private map pictures. If initialization or rotation stalls, reload or switch to Board. This release does not address the intermittent timeout observed in earlier tests.
 
-## Verification and rights
+## Package verification
 
-Tested against unmodified official ODM v0.28.1: 668/668 host test files, production build/TypeScript, 11 addon tests, 5,417 Godot assertions, actual ZIP installation, authenticated DM/two-player gameplay, fog/permissions/SSE, shared drawings and all 27 skins at four angles and normal/close zoom. Fresh source import/export also passed. The initial concurrent capture/test attempt exhausted system memory; isolated reruns passed. These checks do not claim additional platform or advanced spell support.
+`isometric-tabletop-0.1.1.zip` contains 31 files and is 19,501,922 bytes. Verify the download with SHA-256.
 
-Code is MIT; original artwork/audio is CC0-1.0 to the extent rights are held. Godot and third-party notices and OFL font licences are bundled. Editable source, original assets and pinned developer tools are public in this repository. No telemetry or external account service.
-
-ZIP size: **19,501,877 bytes**. SHA-256:
-
-`3347e6043de3e4c7cbb3456f3d82b215c1294566332c23806f0b9bee966c0e81`
-
-![Actual Isometric Tabletop running inside ODM](https://raw.githubusercontent.com/laurentsparks-art/isometric-tabletop/f84cb14ff27cee0e95a42dcb3a18822daf21d249/docs/images/primary.png)
-
-[Environments](https://github.com/laurentsparks-art/isometric-tabletop/blob/f84cb14ff27cee0e95a42dcb3a18822daf21d249/docs/images/environments.png) · [Four rotations](https://github.com/laurentsparks-art/isometric-tabletop/blob/f84cb14ff27cee0e95a42dcb3a18822daf21d249/docs/images/rotation.png) · [Active gameplay](https://github.com/laurentsparks-art/isometric-tabletop/blob/f84cb14ff27cee0e95a42dcb3a18822daf21d249/docs/images/gameplay.png)
+```text
+9d55cff47c8a5b1845653c9b975ec6779d58c49ea4b25533c970a19d929a93ac
+```
