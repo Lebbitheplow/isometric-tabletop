@@ -1,4 +1,4 @@
-# Isometric Tabletop 0.1.0
+# Isometric Tabletop 0.1.1
 
 Optional Godot board renderer for Open Dungeon Master. ODM owns authentication, visibility, rules, movement and multiplayer state. This addon only draws authorized snapshots and returns pointer interactions.
 
@@ -10,7 +10,7 @@ Q/E or arrow buttons rotate. Wheel zooms; middle/right drag pans; 0 fits. Option
 
 Use Board for measurement/ruler previews, advanced targeting and private map pictures. Persistent shared drawings are supported. Switching views preserves campaign state.
 
-Verified: Windows server and headed Chrome/WebGL 2. Linux, macOS, desktop client and mobile have not been verified; this initial candidate declares Windows only. Expand platforms after testing.
+Verified: Windows and Linux servers with headed Chrome/WebGL 2, the Linux desktop client, and a phone-sized browser with touch. The server part is plain Node with no native program, so the manifest declares no platform limit. The Android app does not offer addon board views yet; its players see Board.
 
 Code MIT; original art/swish CC0 where rights are held. Godot and font notices are in ui/. THIRD_PARTY.md identifies dependencies. Editable Godot source, tools and full documentation are in the repository parent of this installable folder.
 

@@ -77,6 +77,9 @@ try {
     const x = dest % pv.width, y = Math.floor(dest / pv.width), to = await point(pf, x, y);
     const moved = player.p.waitForResponse(r => r.url().includes('/battle-map/move') && r.request().method() === 'POST');
     await player.p.mouse.click(to.x, to.y);
+    // Newer hosts preview a walk on the first tap and move on a second tap of the same tile.
+    if (!await Promise.race([moved.then(() => true), player.p.waitForTimeout(1500).then(() => false)]))
+        await player.p.mouse.click(to.x, to.y);
     assert.equal((await moved).status(), 200);
     await df.waitForFunction(({ id, x, y }) => window.odmIsoDiagnostics.positions[id]?.logicalX === x && window.odmIsoDiagnostics.positions[id]?.logicalY === y, { id: token.id, x, y }, { timeout: 30000 });
     checks.push('Strict authoritative movement and cross-session SSE position update');
@@ -149,7 +152,7 @@ try {
         else
             limitations.push('Magical hazard presentation not verified: ' + magic.status() + ' ' + (await magic.text()).slice(0, 160));
         await dm.p.screenshot({ path: 'artifacts/gameplay/active-combat.png' });
-        const ended = await dm.c.request.post(o.url + '/api/campaigns/' + w.campaignId + '/dm/invoke', { data: { name: 'end_encounter', args: { outcome: 'QA validation complete' } }, timeout: 120000 });
+        const ended = await dm.c.request.post(o.url + '/api/campaigns/' + w.campaignId + '/dm/invoke', { data: { name: 'end_encounter', args: { outcome: 'truce' } }, timeout: 120000 });
         if (!ended.ok())
             limitations.push('Combat cleanup: ' + ended.status());
         const scene = await dm.c.request.post(o.url + '/api/campaigns/' + w.campaignId + '/dm/maps/' + w.library['stone-dungeon'], { data: { do: 'open-scene' }, timeout: 120000 });

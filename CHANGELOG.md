@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 - 2026-12-16
+
+- Installs on every server platform: the manifest no longer limits it to Windows. Verified on a Linux server running Open Game Master 0.47.0 with the release browser, gameplay, rotation and install suites, in the Linux desktop client and in a phone-sized browser.
+- QA scripts follow current hosts: a walk is confirmed by a second tap on the same tile, and a fight ends with one of the host's outcomes (`truce`).
+- `npm run package:addon` names the ZIP after the manifest version.
+
 ## 0.1.0 — 2026-10-18
 
 - Optional sandboxed Godot board view using ODM API v1; no gameplay server or permissions.
