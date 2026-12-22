@@ -5,7 +5,7 @@
   "files": {
     "index.html": {
       "bytes": 1786,
-      "sha256": "4f60f340ff3456239573db1c4e49883fb2516497653bbd6ffbdc8b4d99d6915d"
+      "sha256": "3ec84cc90c8d4be630500866821e37929854c3106078c626c0c2d62071e82344"
     },
     "index.js": {
       "bytes": 279815,
@@ -16,8 +16,8 @@
       "sha256": "fc74679e3b97f76878947fcd4fbe1268cbfa6188182a2e33bbc3f5dc9bfa57d0"
     },
     "index.pck": {
-      "bytes": 9528200,
-      "sha256": "78ed6133bc5b7c2b8d0a72d49a48224a2eeacedd19e5f190313a90f500aebf70"
+      "bytes": 9533236,
+      "sha256": "f151164d4062211ba039565962d883b16b6d62f63e7f7213bc26403c5512a16f"
     }
   }
 }

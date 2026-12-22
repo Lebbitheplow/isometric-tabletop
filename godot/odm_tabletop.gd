@@ -5,6 +5,7 @@ const Art = preload("res://odm_art.gd")
 const GridProjection = preload("res://odm_projection.gd")
 const Token = preload("res://odm_token.gd")
 const Canyon = preload("res://odm_canyon.gd")
+const Pit = preload("res://odm_pit.gd")
 @onready var layer: TileMapLayer = $TileMapLayer
 @onready var ground_layer: TileMapLayer = $GroundLayer
 @onready var camera: Camera2D = $Camera2D
@@ -215,11 +216,11 @@ func apply_snapshot(packet: Dictionary, reproject := false) -> void:
 	phase_start = Time.get_ticks_usec()
 	for index in terrain.length():
 		var tag := terrain[index]
-		if tag == " " or not explored.has(index) or not (lookup.tiles.has(tag) or Canyon.is_canyon(tag)):
+		if tag == " " or not explored.has(index) or not (lookup.tiles.has(tag) or Canyon.is_canyon(tag) or tag == Pit.PIT):
 			continue
 		# Without a skin a canyon tag falls back to the author tile it borrows.
 		var fallback: Dictionary = lookup.tiles.get(tag, lookup.tiles.get(Canyon.BORROWS.get(tag, ""), {}))
-		if fallback.is_empty() and tag != Canyon.CHASM:
+		if fallback.is_empty() and tag not in [Canyon.CHASM, Pit.PIT]:
 			continue
 		var tile: Dictionary = fallback
 		var logical_axis := "default"
@@ -239,7 +240,7 @@ func apply_snapshot(packet: Dictionary, reproject := false) -> void:
 				tile = art_tiles.tiles[tile_key]
 		render_cells.append({"at": Vector2i(index % width, index / width), "tag": tag, "axis": logical_axis, "ambiguous": ambiguous, "fallback": fallback})
 		place_cell(tag, Vector2i(index % width, index / width), tile)
-		if tag == Canyon.CHASM:
+		if tag in [Canyon.CHASM, Pit.PIT]:
 			void_cells += 1
 	layer.notify_runtime_tile_data_update()
 	ground_layer.notify_runtime_tile_data_update()
@@ -252,7 +253,7 @@ func apply_snapshot(packet: Dictionary, reproject := false) -> void:
 		marker.art_texture = art.token_texture(str(token.get("archetype", "")))
 		marker.unit = Vector2(layer.tile_set.tile_size) / 2
 		var f := float(token.get("footprint", 1))
-		marker.position = logical_to_local(Vector2(float(token.x) + (f - 1) / 2, float(token.y) + (f - 1) / 2))
+		marker.position = logical_to_local(Vector2(float(token.x) + (f - 1) / 2, float(token.y) + (f - 1) / 2)) + Vector2(0, Pit.sink(view.terrain, width, token))
 		# Party positions are intentionally shared even outside personal sight.
 		if token.kind == "pc" and not explored.has(int(token.y) * width + int(token.x)):
 			marker.z_index = 2
@@ -419,7 +420,7 @@ func _change_orientation(next: int) -> void:
 	for marker in markers.values():
 		var token: Dictionary = marker.token
 		var f := float(token.get("footprint", 1))
-		marker.position = logical_to_local(Vector2(float(token.x) + (f - 1) / 2, float(token.y) + (f - 1) / 2))
+		marker.position = logical_to_local(Vector2(float(token.x) + (f - 1) / 2, float(token.y) + (f - 1) / 2)) + Vector2(0, Pit.sink(view.terrain, width, token))
 	profile.tokensMs = (Time.get_ticks_usec() - token_start) / 1000.0
 	mirrors.rebuild()
 	var overlay_start := Time.get_ticks_usec()
